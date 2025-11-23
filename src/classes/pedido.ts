@@ -6,7 +6,7 @@ export class Pedido {
     private _id: number;
     private _items: Item[];
 
-    constructor(items: Item[], id: number){
+    constructor(items: Item[], id: number) {
         this._items = items;
         this._id = id;
     }
@@ -26,7 +26,7 @@ export class Pedido {
         this._items = value;
     }
 
-    public validatePedido(): boolean{
+    public validatePedido(): boolean {
         if (!this._id || !this._items) {
             console.error("Pedido inválido.");
             return false;
@@ -34,17 +34,12 @@ export class Pedido {
         return true;
     }
 
-    public getTotalPedido(): number{
-        const total = this._items.reduce((prev,curr,ind)=>{
+    public getTotalPedido(): number {
+        const total = this._items.reduce((prev, curr, ind) => {
             let total = 0;
-            if(ind == 0){
-                total = curr.precio * curr.cantidad;
-            }
-            else {
-                total = prev + (curr.precio * curr.cantidad);
-            }
+            total = prev + (curr.precio * curr.cantidad);
             return total;
-        },0)    
+        }, 0)
         return total;
     }
 
