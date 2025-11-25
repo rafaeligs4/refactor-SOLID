@@ -1,16 +1,24 @@
-import { Item } from "../interfaces/items.interface";
+import { IEmailProvider } from "../interfaces/emailProvider.interface";
+import { Pagos } from "../interfaces/pagos.interface";
 import { Pedido } from "./pedido";
 
-export class ProcesadorPedido{   
-    private _pedido: Pedido; 
+export class ProcesadorPedido {
 
-    public getPedido(){
-        return this._pedido;
+    private emailProvider: IEmailProvider;
+
+    constructor(emailProvider: IEmailProvider) {
+        this.emailProvider = emailProvider;
     }
-    public setPedido(pedido: Pedido){
-        this._pedido = pedido;
+
+    public sendEmailPedido(email: string, subject: string, body: string) {
+        this.emailProvider.sendEmail(email, subject, body);
     }
-    constructor(pedido: Pedido){
-        this._pedido = pedido;
+
+    // Metodo orquestador que se encarga de generar toda la informacion 
+    public procesar(pedido: Pedido, pago: Pagos) {
+        // Principio O
+        pago.procesarPago(pedido.getTotalPedido(), pedido.destinatary);
+        // Principio D
+        this.sendEmailPedido('prueba@gmail.com', 'Pedido generado', 'Su pedido ha sido generado');
     }
 }

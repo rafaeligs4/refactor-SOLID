@@ -5,6 +5,7 @@ import { Item } from "../interfaces/items.interface";
 export class Pedido {
     private _id: number;
     private _items: Item[];
+    private _destinatario: string;
 
     constructor(items: Item[], id: number) {
         this._items = items;
@@ -24,6 +25,12 @@ export class Pedido {
 
     public set items(value: Item[]) {
         this._items = value;
+    }
+    public get destinatary(): string {
+        return this._destinatario;
+    }
+    public set destinatary(value: string) {
+        this._destinatario = value;
     }
 
     public validatePedido(): boolean {

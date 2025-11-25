@@ -1,7 +1,8 @@
+import { IEmailProvider } from "../../interfaces/emailProvider.interface";
 
 
-export class SmtpMailer {
-    public enviar(destinatario: string, asunto: string) {
+export class SmtpMailer implements IEmailProvider {
+    public sendEmail(destinatario: string, asunto: string, body: string) {
         console.log(`Enviando email a ${destinatario} por SMTP.`);
     }
 }

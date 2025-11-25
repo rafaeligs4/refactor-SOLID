@@ -1,9 +1,13 @@
-import { SmtpMailer } from "./smtpEmail.service"
+import { IEmailProvider } from "../../interfaces/emailProvider.interface";
+
 
 export class EmailNotificationService {
+    private providerEmail: IEmailProvider
+    constructor(smtpProvider: IEmailProvider) {
+        this.providerEmail = smtpProvider;
+    }
 
-    enviarEmail(destinatario: string, asunto: string) {
-        const mailer = new SmtpMailer()
-        mailer.enviar(destinatario, asunto)
+    enviarEmail(email: string, subject: string, body: string) {
+        this.providerEmail.sendEmail(email, subject, body);
     }
 }
